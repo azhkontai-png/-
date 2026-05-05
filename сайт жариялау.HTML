@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ҚМЖ: Веб-сайтты құру және жариялау | 7 сынып Веб-дизайн</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f5;
+            color: #102a3c;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .lesson-plan {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        /* бас аймақ */
+        .header-doc {
+            background: linear-gradient(135deg, #0b3b3f 0%, #1a6d5e 100%);
+            color: white;
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            border-bottom: 6px solid #ffcd7e;
+        }
+        .header-doc h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header-doc h1 i {
+            margin-right: 12px;
+            color: #ffcd7e;
+        }
+        .subtitle {
+            font-size: 1rem;
+            background: rgba(255,255,255,0.18);
+            display: inline-block;
+            padding: 0.3rem 1.3rem;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+        .meta-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+        .meta-chip {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(2px);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .meta-chip i {
+            margin-right: 6px;
+        }
+
+        /* негізгі мазмұн */
+        .content-main {
+            padding: 2rem 2rem 2.2rem;
+        }
+
+        /* секция карточкалары */
+        .card-section {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+        }
+        .section-head {
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 1.1rem 1.8rem 0.3rem 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #eef2f8;
+        }
+        .section-head i {
+            color: #2a7f6e;
+            font-size: 1.7rem;
+        }
+        .section-body {
+            padding: 1.2rem 1.8rem 1.8rem 1.8rem;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .info-card {
+            background: #f8fafc;
+            border-left: 5px solid #2a7f6e;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+        }
+        .info-card strong {
+            color: #1e5a4f;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        /* кесте стилі */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1rem 0 0.5rem;
+        }
+        .lesson-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 1.2rem;
+            font-size: 0.9rem;
+        }
+        .lesson-table th {
+            background: #e6f0ed;
+            padding: 12px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #1b4e43;
+        }
+        .lesson-table td {
+            padding: 12px 12px;
+            border-bottom: 1px solid #e2edf0;
+            vertical-align: top;
+        }
+
+        pre {
+            background: #1e2a32;
+            color: #eef4ff;
+            padding: 1rem;
+            border-radius: 1rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            margin: 0.8rem 0;
+        }
+        code {
+            font-family: 'Fira Code', monospace;
+            background: #edf2f7;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #136b5e;
+        }
+
+        .demo-card {
+            background: #f9fafb;
+            border-radius: 1.2rem;
+            border: 1px solid #cbd5e1;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        .demo-header {
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .demo-logo {
+            font-weight: 700;
+            color: #1e6f5c;
+        }
+        .demo-main {
+            padding: 1.2rem;
+        }
+        .fake-btn {
+            background: #2a7f6e;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .steps-list {
+            background: #f1f5f9;
+            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            list-style-type: none;
+        }
+        .steps-list li {
+            margin: 0.8rem 0;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+        }
+        .steps-list li i {
+            color: #2a7f6e;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .content-main {
+                padding: 1.2rem;
+            }
+            .section-head {
+                font-size: 1.3rem;
+            }
+        }
+        .badge {
+            background: #ffecb3;
+            color: #7a5800;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        footer {
+            background: #f0f5f8;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            border-top: 1px solid #dce5ec;
+            color: #2c5f55;
+        }
+    </style>
+</head>
+<body>
+<div class="lesson-plan">
+    <div class="header-doc">
+        <h1><i class="fas fa-globe"></i> Веб-сайтты құру және жариялау</h1>
+        <div class="subtitle">Қысқа мерзімді сабақ жоспары (ҚМЖ) | Веб-дизайн, 7 сынып орташа деңгей</div>
+        <div class="meta-grid">
+            <span class="meta-chip"><i class="fas fa-calendar-alt"></i> 12.04.2026</span>
+            <span class="meta-chip"><i class="fas fa-users"></i> 7 сынып | 24 оқушы</span>
+            <span class="meta-chip"><i class="fas fa-code"></i> HTML / CSS / Жариялау</span>
+            <span class="meta-chip"><i class="fas fa-chart-line"></i> орташа деңгей</span>
+        </div>
+    </div>
+    <div class="content-main">
+        <!-- 1. Жалпы мәліметтер -->
+        <div class="card-section">
+            <div class="section-head">
+                <i class="fas fa-info-circle"></i>
+                <span>Сабақтың паспорты</span>
+            </div>
+            <div class="section-body">
+                <div class="info-row">
+                    <div class="info-card"><strong>📘 Бөлім</strong><br>Интернетке арналған ақпараттық объект құралдары</div>
+                    <div class="info-card"><strong>🎯 Оқу мақсаты (7.3.3.1)</strong><br>HTML/CSS көмегімен қарапайым веб-сайт құру және оны хостингке (GitHub Pages) жариялау.</div>
+                    <div class="info-card"><strong>🧠 Сабақ мақсаты</strong><br>Оқушылар өздерінің алғашқы көбетті веб-сайтын жасап, оны желіде жариялауды үйренеді. Құрылым, стильдеу және жариялау қадамдарын меңгереді.</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-card"><strong>🛠 Күтілетін нәтиже</strong><br>Әр оқушы жеке веб-парақшаны (визитка немесе портфолио) құрастырып, GitHub арқылы жұмыс істейтін сілтеме алады.</div>
+                    <div class="info-card"><strong>⏱ Ұзақтығы</strong><br>1 сабақ (45 минут), бірақ есептік бөлік — 40 минут, қорытынды 5 мин.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Сабақ барысы (кесте бойынша) -->
+        <div class="card-section">
+            <div class="section-head">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Сабақ барысы (этаптар)</span>
+            </div>
+            <div class="section-body">
+                <div class="table-wrap">
+                    <table class="lesson-table">
+                        <thead>
+                            <tr><th>Кезең / Уақыт</th><th>Педагог әрекеті</th><th>Оқушы әрекеті</th><th>Бағалау</th><th>Ресурстар</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ұйымдастыру<br> (0-5 мин)</strong></td>
+                                <td>Сәлемдесу, түгендеу. “Интернеттегі сайттар қалай жұмыс істейді?” ой қозғау. Wordwall сұрақтары: "Қандай веб-сайттарды білесің?", "HTML нені білдіреді?".</td>
+                                <td>Назарларын жинап, сұрақтарға жауап береді. Өз ойларымен бөліседі.</td>
+                                <td>Ауызша мадақтау, "шапалақ" әдісі</td>
+                                <td>Интерактивті тақта, wordwall.net</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Жаңа тақырып<br> (5-15 мин)</strong></td>
+                                <td>HTML құрылымы, CSS негіздері. Сайтты қалай құрамыз? Түсіндіру: "Барлық сайттың негізі — index.html" . Мысал: қарапайым визитка. Презентация.</td>
+                                <td>Тыңдайды, дәптерге маңызды тегтерді жазады. Сұрақтар қояды.</td>
+                                <td>Формативті бақылау, белсенділік парағы</td>
+                                <td>Canva/слайд, VS Code демо</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Практика: Сайт құру<br>(15-30 мин)</strong></td>
+                                <td>Тапсырма: "Менің алғашқы сайтым". Оқушылар өздері туралы ақпарат (сурет, сүйікті хобби) бар бет жасайды. Педагог аралап, көмектеседі. Үлгі кодты береді.</td>
+                                <td>Жеке немесе жұппен HTML/CSS жазады. Файлды index.html деп сақтайды. CSS арқылы безендіреді.</td>
+                                <td>Дескриптор: тегтер дұрыс ашылған, стильдер жұмыс істейді, мазмұн қосылған.</td>
+                                <td>Ноутбук/компьютерлер, Brackets/VS Code, фотосуреттер </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Жариялау (GitHub Pages)<br>(30-38 мин)</strong></td>
+                                <td>Жариялау алгоритмін түсіндіру: 1) GitHub аккаунт 2) репозиторий құру 3) файлды жүктеу 4) Pages қосу. Видео-нұсқау немесе слайд.</td>
+                                <td>Педагогтың көмегімен (интернет болса) бірнеше оқушы үлгі ретінде жариялайды. Нұсқаулықты дәптерге түсіреді.</td>
+                                <td>Өзара бағалау – көршісінің сілтемесін тексереді (егер мүмкіндік болса). Қадамдарды орындау.</td>
+                                <td>GitHub.com, проектор, нұсқаулық парақша</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Қорытынды / рефлексия<br>(38-45 мин)</strong></td>
+                                <td>Тақырып бойынша Kahoot/Wordwall тест. Сайттарын өзара көрсету. "Жетістік баспалдағы". Үй тапсырмасы: сайтты жақсарту (фон, қосымша бет).</td>
+                                <td>Тест тапсырмаларын орындайды, өз жұмыстарын көрсетеді. Рефлексия стикері.</td>
+                                <td>Критериальды бағалау (3 балл). Өзін-өзі бағалау.</td>
+                                <td>QR код, Google Forms, стикерлер</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Тәжірибелік тапсырма + код үлгісі (орташа деңгей) -->
+        <div class="card-section">
+            <div class="section-head">
+                <i class="fas fa-laptop-code"></i>
+                <span>Практикалық жұмыс: "Менің алғашқы веб-сайтым"  (орташа деңгей)</span>
+            </div>
+            <div class="section-body">
+                <p><strong>Тапсырма:</strong> Төмендегі үлгі бойынша өзің туралы визитка-сайт жаса. Сайтта аватар, өзің туралы ақпарат, хобби тізімі және контакт формасы болуы керек. CSS арқылы түс, әріптер, жиектерді безендір. Файлды <code>index.html</code> деп сақта.</p>
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <span class="demo-logo"><i class="fas fa-user-astronaut"></i> Менің портфолиом</span>
+                        <span style="font-size:13px;">#HTML #CSS #Жоба</span>
+                    </div>
+                    <div class="demo-main">
+                        <h3>Сәлем, мен Әлихан!</h3>
+                        <p>Мен 7 сынып оқушысымын, веб-дизайн үйреніп жүрмін. Төменде менің хоббилерім:</p>
+                        <ul>
+                            <li>🎮 Компьютерлік ойындар жасау</li>
+                            <li>📸 Фотосуретке түсу</li>
+                            <li>🚀 Космос туралы кітаптар</li>
+                        </ul>
+                        <div style="background: #eef2f0; border-radius: 1rem; padding: 0.7rem; margin-top: 1rem;">
+                            <p><strong>Кері байланыс:</strong></p>
+                            <label>Атың: </label> <input type="text" placeholder="Енгізіңіз" style="margin:5px 0; padding:5px;"><br>
+                            <label>Хат: </label> <textarea rows="2" style="width:90%;" placeholder="Пікіріңіз..."></textarea><br>
+                            <span class="fake-btn"><i class="fas fa-paper-plane"></i> Жіберу</span>
+                        </div>
+                    </div>
+                </div>
+                <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Менің сайтым&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial; background: #eef5f2; margin: 0; padding: 20px; }
+        .container { max-width: 700px; margin: auto; background: white; border-radius: 24px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        img { width: 120px; border-radius: 50%; }
+        h1 { color: #1f6e5c; }
+        .btn { background: #1f6e5c; color: white; border: none; padding: 8px 20px; border-radius: 40px; cursor: pointer; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;img src="https://via.placeholder.com/120" alt="аватар"&gt;
+        &lt;h1&gt;Айдана Ержанова&lt;/h1&gt;
+        &lt;p&gt;Веб-дизайн әлеміне қош келдіңіз! Мен өз сайтымды жасадым.&lt;/p&gt;
+        &lt;h3&gt;Хоббилерім:&lt;/h3&gt;
+        &lt;ul&gt;&lt;li&gt;Сурет салу&lt;/li&gt;&lt;li&gt;HTML/CSS жазу&lt;/li&gt;&lt;li&gt;Кітап оқу&lt;/li&gt;&lt;/ul&gt;
+        &lt;button class="btn"&gt;Байланыс&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                <p><i class="fas fa-star" style="color:#f4b942;"></i> <strong>Дескрипторлар:</strong> &lt;!DOCTYPE&gt; дұрыс, стильдер қосылған, сурет, тізім, форма немесе батырма. Сайт жұмыс істейді (ашылады).</p>
+            </div>
+        </div>
+
+        <!-- 4. Веб-сайтты жариялау қадамдары (GitHub Pages) -->
+        <div class="card-section">
+            <div class="section-head">
+                <i class="fab fa-github-alt"></i>
+                <span>Жариялау: GitHub Pages арқылы</span>
+            </div>
+            <div class="section-body">
+                <p>Оқушыларға арналған қарапайым нұсқаулық (интернет болғанда орындайды немесе үй тапсырмасы ретінде)</p>
+                <ul class="steps-list">
+                    <li><i class="fab fa-github"></i> <strong>1-қадам:</strong> GitHub.com сайтына тіркелу (ата-ана немесе мұғалім көмегімен).</li>
+                    <li><i class="fas fa-folder-open"></i> <strong>2-қадам:</strong> Жаңа репозиторий құру: аты <code>my-first-site</code>, Public.</li>
+                    <li><i class="fas fa-upload"></i> <strong>3-қадам:</strong> Жасалған index.html файлын жүктеу (Add file → Upload files).</li>
+                    <li><i class="fas fa-cog"></i> <strong>4-қадам:</strong> Репозиторий ішінен Settings → Pages → Branch: main, /root, Save.</li>
+                    <li><i class="fas fa-link"></i> <strong>5-қадам:</strong> Бірнеше минуттан кейін сайт <code>https://атың.github.io/my-first-site/</code> мекенжайында іске қосылады.</li>
+                </ul>
+                <div style="background: #e2f0f5; border-radius: 1rem; padding: 1rem; margin-top: 8px;">
+                    <i class="fas fa-lightbulb" style="color:#f0a500;"></i> <strong>Бағдаршам әдісі:</strong> Егер сайт ашылса – жасыл, ашылмаса – көмек сұра. Оқушылар бір-бірінің сілтемесін тексеру арқылы ынтымақтастық дағдысын дамытады.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Үй тапсырмасы және бағалау критерийлері -->
+        <div class="card-section">
+            <div class="section-head">
+                <i class="fas fa-home"></i>
+                <span>Үй жұмысы &amp; бағалау рубрикасы</span>
+            </div>
+            <div class="section-body">
+                <div class="info-row">
+                    <div class="info-card">
+                        <strong><i class="fas fa-pencil-alt"></i> Үй тапсырмасы</strong>
+                        <p>Өз веб-сайтыңды толықтыр: қосымша бет (hobby.html немесе contact.html) жасап, оларға сілтеме қос. GitHub-қа жаңа нұсқаны жүктеп, сілтемені мұғалімге жіберу.</p>
+                    </div>
+                    <div class="info-card">
+                        <strong><i class="fas fa-chart-simple"></i> Бағалау критерийлері (орташа деңгей)</strong>
+                        <p>✅ HTML құрылымы дұрыс (doctype, html, head, body) <br>
+                           ✅ CSS стильдері бар (фон, түс, қалам)<br>
+                           ✅ Сурет, тізім, форма немесе түйме <br>
+                           ✅ Репозиторий жасалып, Pages сілтемесі жұмыс істейді</p>
+                    </div>
+                </div>
+                <div style="margin-top: 12px;">
+                    <i class="fas fa-qrcode"></i> <strong>Рефлексия сұрақтары:</strong> “Бүгін мен ... үйрендім”, “Маған қиын болғаны ...”, “Веб-сайтымды кімге көрсетемін?”
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Қосымша ресурстар -->
+        <div class="card-section">
+            <div class="section-head">
+                <i class="fas fa-link"></i>
+                <span>Пайдалы сілтемелер мен дидактика</span>
+            </div>
+            <div class="section-body">
+                <ul style="margin-left: 1.4rem;">
+                    <li><i class="fab fa-youtube"></i> Бейненұсқау: "GitHub Pages арқылы сайтты қалай тегін жариялау" (сәйкес тақырып бойынша)</li>
+                    <li><i class="fas fa-gamepad"></i> Интерактивті тапсырма: <a href="#" style="color:#1f6e5c;">Wordwall – "HTML тегтерін сәйкестендір"</a></li>
+                    <li><i class="fas fa-file-code"></i> W3Schools (HTML/CSS үлгілері) – үйде өз бетінше зерттеу үшін.</li>
+                    <li><i class="fas fa-chalkboard"></i> Презентация слайды: Веб-сайт құру жобасы (мұғалімнің материалы)</li>
+                </ul>
+                <div style="margin-top: 1rem; padding: 0.5rem; background: #fdf8e7; border-radius: 1rem; text-align: center;">
+                    <i class="fas fa-check-circle" style="color:#2a7f6e;"></i> Бұл ҚМЖ толығымен жаңартылған бағдарламаға сәйкес келеді (7-сынып, веб-дизайн негіздері)
+                </div>
+            </div>
+        </div>
+        <footer>
+            <i class="far fa-copyright"></i> 7 сынып Веб-дизайн сабағы | «Веб-сайтты құру және жариялау» | орташа деңгей | GitHub Pages тәжірибесі
+        </footer>
+    </div>
+</div>
+</body>
+</html>
